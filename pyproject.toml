@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "reachvex"
+dynamic = ["version"]
+description = "Decide whether the vulnerable functions in your Python dependencies are reachable, and say so as OpenVEX and SARIF."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "ErenYeager1836" }]
+keywords = ["security", "vulnerability", "reachability", "call-graph", "vex", "openvex", "sarif", "osv", "sca"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Security",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.urls]
+Source = "https://github.com/ErenYeager1836/reachvex"
+Issues = "https://github.com/ErenYeager1836/reachvex/issues"
+
+[project.scripts]
+reachvex = "reachvex.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.8", "mypy>=1.13", "packaging>=24"]
+
+[tool.hatch.version]
+path = "src/reachvex/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/reachvex"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src/reachvex"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["reachvex"]
+branch = true
