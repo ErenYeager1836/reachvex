@@ -228,7 +228,7 @@ def changed_functions(old: str, new: str) -> list[str]:
         if old_def is None:
             continue
         if isinstance(old_def.node, ast.ClassDef):
-            continue  # a class body change shows up in its methods or attributes
+            continue  # class attributes are handled below
         if new_def is not None and _normalised(old_def.node) == _normalised(new_def.node):
             continue
         result.add(name)
@@ -248,14 +248,39 @@ def changed_functions(old: str, new: str) -> list[str]:
             ):
                 result.add(d.qname)
 
-    # Prefer the innermost: drop an outer function when only a nested one changed
-    # and the outer's own lines did not.
+    # Class attributes the fix changed (an allow-list, a default), and the
+    # functions that read them as ``self.NAME``, ``cls.NAME`` or ``Class.NAME``.
+    changed_attrs: set[str] = set()
+    for d in old_defs:
+        if not isinstance(d.node, ast.ClassDef):
+            continue
+        new_cls = new_by_name.get(d.qname)
+        new_attrs = (
+            {n: ast.dump(v) for n, v in _body_assignments(new_cls.node.body).items()}
+            if new_cls is not None and isinstance(new_cls.node, ast.ClassDef)
+            else {}
+        )
+        for name, value in _body_assignments(d.node.body).items():
+            if new_attrs.get(name) != ast.dump(value):
+                stmt_lines = range(value.lineno, (value.end_lineno or value.lineno) + 1)
+                if old_lines.intersection(stmt_lines):
+                    changed_attrs.add(name)
+    if changed_attrs:
+        for d in old_defs:
+            if isinstance(d.node, ast.FunctionDef | ast.AsyncFunctionDef) and any(
+                isinstance(n, ast.Attribute) and n.attr in changed_attrs for n in ast.walk(d.node)
+            ):
+                result.add(d.qname)
     return sorted(result)
 
 
 def _module_assignments(tree: ast.Module) -> dict[str, ast.expr]:
+    return _body_assignments(tree.body)
+
+
+def _body_assignments(body: list[ast.stmt]) -> dict[str, ast.expr]:
     out: dict[str, ast.expr] = {}
-    for stmt in tree.body:
+    for stmt in body:
         if isinstance(stmt, ast.Assign):
             for target in stmt.targets:
                 if isinstance(target, ast.Name):
@@ -365,18 +390,38 @@ class GitFetcher:
 
     def _range_changes(self, repo_url: str, ref: str) -> list[FileChange]:
         repo = self._repo(repo_url)
+        head, base_ref = "refs/reachvex/head", "refs/reachvex/base"
+        self._git(
+            repo, "fetch", "-q", "--depth=50", "--filter=blob:none", repo_url, f"+{ref}:{head}"
+        )
+        # Fetch the default branch back to a little before the pull request's
+        # oldest commit, so the two histories meet without a full clone.
+        oldest = self._git(repo, "log", "--format=%ct", head).split()[-1]
+        since = int(oldest) - 90 * 86400
         self._git(
             repo,
             "fetch",
             "-q",
-            "--depth=100",
+            f"--shallow-since={since}",
             "--filter=blob:none",
             repo_url,
-            f"+{ref}:refs/reachvex/head",
-            "+HEAD:refs/reachvex/base",
+            f"+HEAD:{base_ref}",
         )
-        base = self._git(repo, "merge-base", "refs/reachvex/head", "refs/reachvex/base").strip()
-        return self._diff(repo, base, "refs/reachvex/head")
+        try:
+            base = self._git(repo, "merge-base", head, base_ref).strip()
+        except RuntimeError:
+            self._git(
+                repo,
+                "fetch",
+                "-q",
+                "--deepen=2000",
+                "--filter=blob:none",
+                repo_url,
+                f"+{ref}:{head}",
+                f"+HEAD:{base_ref}",
+            )
+            base = self._git(repo, "merge-base", head, base_ref).strip()
+        return self._diff(repo, base, head)
 
     def _diff(self, repo: Path, old: str, new: str) -> list[FileChange]:
         names = self._git(repo, "diff", "--name-status", "--no-renames", old, new)

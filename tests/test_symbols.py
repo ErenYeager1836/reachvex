@@ -170,3 +170,18 @@ def test_database_prefers_curated_and_matches_aliases(tmp_path: Path):
     )
     got = db.get(adv)
     assert got.symbols == ["lib.b"] and got.advisory == "GHSA-1"
+
+
+def test_class_attribute_change_marks_readers():
+    old = d("""
+        class Retry:
+            REMOVE = frozenset(["Authorization"])
+
+            def remove_headers(self, headers):
+                return [h for h in headers if h not in self.REMOVE]
+
+            def other(self):
+                return 1
+    """)
+    new = old.replace('["Authorization"]', '["Authorization", "Cookie"]')
+    assert changed_functions(old, new) == ["Retry.remove_headers"]
