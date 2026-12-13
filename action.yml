@@ -1,0 +1,56 @@
+name: reachvex
+description: Check whether vulnerable functions in Python dependencies are reachable, and upload the result as SARIF.
+branding:
+  icon: shield
+  color: blue
+
+inputs:
+  path:
+    description: Project directory to scan.
+    default: "."
+  python:
+    description: Interpreter whose site-packages hold the installed dependencies (default: the runner's python).
+    default: ""
+  fail-on:
+    description: Fail when a finding is at least this reachable (reachable, possibly_reachable, any, never).
+    default: reachable
+  sarif:
+    description: Where to write the SARIF report.
+    default: reachvex.sarif
+  vex:
+    description: Where to write the OpenVEX document (empty to skip).
+    default: reachvex.openvex.json
+
+outputs:
+  sarif:
+    description: Path of the SARIF report.
+    value: ${{ inputs.sarif }}
+
+runs:
+  using: composite
+  steps:
+    - name: Install reachvex
+      shell: bash
+      run: python -m pip install --quiet "${{ github.action_path }}"
+    - name: OpenVEX
+      if: inputs.vex != ''
+      shell: bash
+      env:
+        RV_PATH: ${{ inputs.path }}
+        RV_PYTHON: ${{ inputs.python }}
+        RV_OUT: ${{ inputs.vex }}
+      run: |
+        args=(scan "$RV_PATH" --format openvex -o "$RV_OUT" --fail-on never)
+        [ -n "$RV_PYTHON" ] && args+=(--python "$RV_PYTHON")
+        python -m reachvex "${args[@]}"
+    - name: SARIF
+      shell: bash
+      env:
+        RV_PATH: ${{ inputs.path }}
+        RV_PYTHON: ${{ inputs.python }}
+        RV_OUT: ${{ inputs.sarif }}
+        RV_FAIL: ${{ inputs.fail-on }}
+      run: |
+        args=(scan "$RV_PATH" --format sarif -o "$RV_OUT" --fail-on "$RV_FAIL")
+        [ -n "$RV_PYTHON" ] && args+=(--python "$RV_PYTHON")
+        python -m reachvex "${args[@]}"
