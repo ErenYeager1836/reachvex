@@ -1,0 +1,128 @@
+{
+  "project": "pelican",
+  "ref": "4.5.0",
+  "tests": "exit 1: FAILED pelican/tests/test_pelican.py::TestPelican::test_custom_generation_works | FAILED pelican/tests/test_settings.py::TestSettingsConfiguration::test_default_encoding | 19 failed, 224 passed, 9 skipped, 8 warnings in 9.43s",
+  "stats": {
+    "seconds_osv": 1.87,
+    "seconds_symbols": 0.05,
+    "seconds_callgraph": 2.32,
+    "modules_parsed": 176,
+    "functions_analysed": 2976,
+    "edges": 28934,
+    "seconds_total": 4.6
+  },
+  "findings": [
+    {
+      "id": "GHSA-cpwx-vrp4-4pq7",
+      "package": "jinja2",
+      "version": "2.11.2",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "jinja2.filters.do_attr"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-g3rq-g295-4j3m",
+      "package": "jinja2",
+      "version": "2.11.2",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "jinja2.utils.urlize"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-h5c8-rqwp-cp95",
+      "package": "jinja2",
+      "version": "2.11.2",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "jinja2.filters.do_xmlattr"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-h75v-3vvj-5mfj",
+      "package": "jinja2",
+      "version": "2.11.2",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "jinja2.filters.do_xmlattr"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-q2x7-8rv6-6q7h",
+      "package": "jinja2",
+      "version": "2.11.2",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "medium",
+      "symbols": [
+        "jinja2.sandbox.SandboxedEnvironment.call",
+        "jinja2.sandbox.SandboxedEnvironment.format_string",
+        "jinja2.sandbox.SandboxedEnvironment.getattr",
+        "jinja2.sandbox.SandboxedEnvironment.getitem",
+        "jinja2.sandbox.inspect_format_method"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-5239-wwwm-4pmq",
+      "package": "pygments",
+      "version": "2.7.0",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "none",
+      "symbols": [],
+      "executed_in_tests": [
+        "pygments"
+      ],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-9w8r-397f-prfh",
+      "package": "pygments",
+      "version": "2.7.0",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "none",
+      "symbols": [],
+      "executed_in_tests": [
+        "pygments"
+      ],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-mrwq-x4v8-fh7p",
+      "package": "pygments",
+      "version": "2.7.0",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "pygments.lexers.templates.SqlJinjaLexer.analyse_text"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-pq64-v7f5-gqh8",
+      "package": "pygments",
+      "version": "2.7.0",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "none",
+      "symbols": [],
+      "executed_in_tests": [
+        "pygments"
+      ],
+      "unsafe_suppression": false
+    }
+  ]
+}

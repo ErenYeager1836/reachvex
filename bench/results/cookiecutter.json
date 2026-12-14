@@ -1,0 +1,443 @@
+{
+  "project": "cookiecutter",
+  "ref": "1.7.2",
+  "tests": "exit 1: ERROR tests/test_custom_extensions_in_hooks.py::test_hook_with_extension[pre_gen_hook] | ERROR tests/test_custom_extensions_in_hooks.py::test_hook_with_extension[post_gen_hook] | 1 failed, 272 passed, 1 skipped, 2 errors in 2.89s",
+  "stats": {
+    "seconds_osv": 1.77,
+    "seconds_symbols": 0.04,
+    "seconds_callgraph": 1.82,
+    "modules_parsed": 174,
+    "functions_analysed": 1757,
+    "edges": 9151,
+    "seconds_total": 3.9
+  },
+  "findings": [
+    {
+      "id": "GHSA-43fp-rhv2-5gv8",
+      "package": "certifi",
+      "version": "2020.4.5.1",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "none",
+      "symbols": [],
+      "executed_in_tests": [
+        "certifi"
+      ],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-6q48-6c7w-9gw2",
+      "package": "certifi",
+      "version": "2020.4.5.1",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "none",
+      "symbols": [],
+      "executed_in_tests": [
+        "certifi"
+      ],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-xqr8-7jwr-rhp7",
+      "package": "certifi",
+      "version": "2020.4.5.1",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "none",
+      "symbols": [],
+      "executed_in_tests": [
+        "certifi"
+      ],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-65pc-fj4g-8rjx",
+      "package": "idna",
+      "version": "2.9",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "none",
+      "symbols": [],
+      "executed_in_tests": [
+        "idna"
+      ],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-jjg7-2v4v-x38h",
+      "package": "idna",
+      "version": "2.9",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "none",
+      "symbols": [],
+      "executed_in_tests": [
+        "idna"
+      ],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-cpwx-vrp4-4pq7",
+      "package": "jinja2",
+      "version": "2.11.2",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "jinja2.filters.do_attr"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-g3rq-g295-4j3m",
+      "package": "jinja2",
+      "version": "2.11.2",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "jinja2.utils.urlize"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-h5c8-rqwp-cp95",
+      "package": "jinja2",
+      "version": "2.11.2",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "jinja2.filters.do_xmlattr"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-h75v-3vvj-5mfj",
+      "package": "jinja2",
+      "version": "2.11.2",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "jinja2.filters.do_xmlattr"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-q2x7-8rv6-6q7h",
+      "package": "jinja2",
+      "version": "2.11.2",
+      "verdict": "not_imported",
+      "symbol_confidence": "medium",
+      "symbols": [
+        "jinja2.sandbox.SandboxedEnvironment.call",
+        "jinja2.sandbox.SandboxedEnvironment.format_string",
+        "jinja2.sandbox.SandboxedEnvironment.getattr",
+        "jinja2.sandbox.SandboxedEnvironment.getitem",
+        "jinja2.sandbox.inspect_format_method"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-9hjg-9r4m-mvj7",
+      "package": "requests",
+      "version": "2.23.0",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "requests.utils.get_netrc_auth"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-9wx4-h78v-vm56",
+      "package": "requests",
+      "version": "2.23.0",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "requests.adapters.HTTPAdapter.send"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-gc5v-m9x4-r6x2",
+      "package": "requests",
+      "version": "2.23.0",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "requests.utils.extract_zipped_paths"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-j8r2-6x86-q33q",
+      "package": "requests",
+      "version": "2.23.0",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "requests.sessions.SessionRedirectMixin.rebuild_proxies"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-2xpw-w6gg-jr37",
+      "package": "urllib3",
+      "version": "1.25.9",
+      "verdict": "reachable",
+      "symbol_confidence": "low",
+      "symbols": [
+        "urllib3.response.BaseHTTPResponse._decode",
+        "urllib3.response.BrotliDecoder.__init__",
+        "urllib3.response.BytesQueueBuffer.get",
+        "urllib3.response.ContentDecoder.decompress",
+        "urllib3.response.DeflateDecoder.__init__",
+        "urllib3.response.DeflateDecoder.decompress",
+        "urllib3.response.GzipDecoder.__init__",
+        "urllib3.response.GzipDecoder.decompress",
+        "urllib3.response.HTTPResponse.read",
+        "urllib3.response.HTTPResponse.read1",
+        "urllib3.response.HTTPResponse.read_chunked",
+        "urllib3.response.HTTPResponse.stream",
+        "urllib3.response.MultiDecoder.decompress",
+        "urllib3.response.ZstdDecoder.decompress"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-34jh-p97f-mpxf",
+      "package": "urllib3",
+      "version": "1.25.9",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "urllib3.util.retry.Retry.__init__",
+        "urllib3.util.retry._RetryMeta.DEFAULT_REDIRECT_HEADERS_BLACKLIST"
+      ],
+      "executed_in_tests": [
+        "urllib3.util.retry.Retry.__init__"
+      ],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-38jv-5279-wg99",
+      "package": "urllib3",
+      "version": "1.25.9",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "urllib3.response.HTTPResponse.drain_conn"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-g4mx-q9vg-27p4",
+      "package": "urllib3",
+      "version": "1.25.9",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "urllib3.connectionpool.HTTPConnectionPool.urlopen",
+        "urllib3.poolmanager.PoolManager.urlopen"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-gm62-xv2j-4w53",
+      "package": "urllib3",
+      "version": "1.25.9",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "urllib3.response.MultiDecoder.__init__"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-pq67-6m6q-mj2v",
+      "package": "urllib3",
+      "version": "1.25.9",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "urllib3.poolmanager.PoolManager.__init__",
+        "urllib3.poolmanager.PoolManager.urlopen"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-q2q7-5pp4-w6pg",
+      "package": "urllib3",
+      "version": "1.25.9",
+      "verdict": "reachable",
+      "symbol_confidence": "low",
+      "symbols": [
+        "urllib3.connectionpool._normalize_host",
+        "urllib3.packages.rfc3986._mixin.URIMixin._match_subauthority",
+        "urllib3.packages.rfc3986._mixin.URIMixin.authority_info",
+        "urllib3.packages.rfc3986._mixin.URIMixin.authority_is_valid",
+        "urllib3.packages.rfc3986._mixin.URIMixin.copy_with",
+        "urllib3.packages.rfc3986._mixin.URIMixin.fragment_is_valid",
+        "urllib3.packages.rfc3986._mixin.URIMixin.host",
+        "urllib3.packages.rfc3986._mixin.URIMixin.is_absolute",
+        "urllib3.packages.rfc3986._mixin.URIMixin.is_valid",
+        "urllib3.packages.rfc3986._mixin.URIMixin.normalized_equality",
+        "urllib3.packages.rfc3986._mixin.URIMixin.path_is_valid",
+        "urllib3.packages.rfc3986._mixin.URIMixin.port",
+        "urllib3.packages.rfc3986._mixin.URIMixin.query_is_valid",
+        "urllib3.packages.rfc3986._mixin.URIMixin.resolve_with",
+        "urllib3.packages.rfc3986._mixin.URIMixin.scheme_is_valid",
+        "urllib3.packages.rfc3986._mixin.URIMixin.unsplit",
+        "urllib3.packages.rfc3986._mixin.URIMixin.userinfo",
+        "urllib3.packages.rfc3986.api.iri_reference",
+        "urllib3.packages.rfc3986.api.is_valid_uri",
+        "urllib3.packages.rfc3986.api.normalize_uri",
+        "urllib3.packages.rfc3986.api.uri_reference",
+        "urllib3.packages.rfc3986.api.urlparse",
+        "urllib3.packages.rfc3986.builder.URIBuilder.__init__",
+        "urllib3.packages.rfc3986.builder.URIBuilder.__repr__",
+        "urllib3.packages.rfc3986.builder.URIBuilder.add_credentials",
+        "urllib3.packages.rfc3986.builder.URIBuilder.add_fragment",
+        "urllib3.packages.rfc3986.builder.URIBuilder.add_host",
+        "urllib3.packages.rfc3986.builder.URIBuilder.add_path",
+        "urllib3.packages.rfc3986.builder.URIBuilder.add_port",
+        "urllib3.packages.rfc3986.builder.URIBuilder.add_query",
+        "urllib3.packages.rfc3986.builder.URIBuilder.add_query_from",
+        "urllib3.packages.rfc3986.builder.URIBuilder.add_scheme",
+        "urllib3.packages.rfc3986.builder.URIBuilder.finalize",
+        "urllib3.packages.rfc3986.compat.to_bytes",
+        "urllib3.packages.rfc3986.compat.to_str",
+        "urllib3.packages.rfc3986.exceptions.InvalidAuthority.__init__",
+        "urllib3.packages.rfc3986.exceptions.InvalidComponentsError.__init__",
+        "urllib3.packages.rfc3986.exceptions.InvalidPort.__init__",
+        "urllib3.packages.rfc3986.exceptions.MissingComponentError.__init__",
+        "urllib3.packages.rfc3986.exceptions.PasswordForbidden.__init__",
+        "urllib3.packages.rfc3986.exceptions.ResolutionError.__init__",
+        "urllib3.packages.rfc3986.exceptions.UnpermittedComponentError.__init__",
+        "urllib3.packages.rfc3986.iri.IRIReference.__eq__",
+        "urllib3.packages.rfc3986.iri.IRIReference.__new__",
+        "urllib3.packages.rfc3986.iri.IRIReference._match_subauthority",
+        "urllib3.packages.rfc3986.iri.IRIReference.encode",
+        "urllib3.packages.rfc3986.iri.IRIReference.encode.idna_encoder",
+        "urllib3.packages.rfc3986.iri.IRIReference.from_string",
+        "urllib3.packages.rfc3986.misc.merge_paths",
+        "urllib3.packages.rfc3986.normalizers.encode_component",
+        "urllib3.packages.rfc3986.normalizers.normalize_authority",
+        "urllib3.packages.rfc3986.normalizers.normalize_fragment",
+        "urllib3.packages.rfc3986.normalizers.normalize_host",
+        "urllib3.packages.rfc3986.normalizers.normalize_password",
+        "urllib3.packages.rfc3986.normalizers.normalize_path",
+        "urllib3.packages.rfc3986.normalizers.normalize_percent_characters",
+        "urllib3.packages.rfc3986.normalizers.normalize_query",
+        "urllib3.packages.rfc3986.normalizers.normalize_scheme",
+        "urllib3.packages.rfc3986.normalizers.normalize_username",
+        "urllib3.packages.rfc3986.normalizers.remove_dot_segments",
+        "urllib3.packages.rfc3986.parseresult.ParseResult.__new__",
+        "urllib3.packages.rfc3986.parseresult.ParseResult.authority",
+        "urllib3.packages.rfc3986.parseresult.ParseResult.copy_with",
+        "urllib3.packages.rfc3986.parseresult.ParseResult.encode",
+        "urllib3.packages.rfc3986.parseresult.ParseResult.from_parts",
+        "urllib3.packages.rfc3986.parseresult.ParseResult.from_string",
+        "urllib3.packages.rfc3986.parseresult.ParseResult.unsplit",
+        "urllib3.packages.rfc3986.parseresult.ParseResultBytes.__new__",
+        "urllib3.packages.rfc3986.parseresult.ParseResultBytes.authority",
+        "urllib3.packages.rfc3986.parseresult.ParseResultBytes.copy_with",
+        "urllib3.packages.rfc3986.parseresult.ParseResultBytes.from_parts",
+        "urllib3.packages.rfc3986.parseresult.ParseResultBytes.from_string",
+        "urllib3.packages.rfc3986.parseresult.ParseResultBytes.unsplit",
+        "urllib3.packages.rfc3986.parseresult.ParseResultMixin._generate_authority",
+        "urllib3.packages.rfc3986.parseresult.ParseResultMixin.geturl",
+        "urllib3.packages.rfc3986.parseresult.ParseResultMixin.hostname",
+        "urllib3.packages.rfc3986.parseresult.ParseResultMixin.netloc",
+        "urllib3.packages.rfc3986.parseresult.ParseResultMixin.params",
+        "urllib3.packages.rfc3986.parseresult.authority_from",
+        "urllib3.packages.rfc3986.parseresult.split_authority",
+        "urllib3.packages.rfc3986.uri.URIReference.__eq__",
+        "urllib3.packages.rfc3986.uri.URIReference.__new__",
+        "urllib3.packages.rfc3986.uri.URIReference.from_string",
+        "urllib3.packages.rfc3986.uri.URIReference.normalize",
+        "urllib3.packages.rfc3986.validators.Validator.__init__",
+        "urllib3.packages.rfc3986.validators.Validator.allow_hosts",
+        "urllib3.packages.rfc3986.validators.Validator.allow_ports",
+        "urllib3.packages.rfc3986.validators.Validator.allow_schemes",
+        "urllib3.packages.rfc3986.validators.Validator.allow_use_of_password",
+        "urllib3.packages.rfc3986.validators.Validator.check_validity_of",
+        "urllib3.packages.rfc3986.validators.Validator.forbid_use_of_password",
+        "urllib3.packages.rfc3986.validators.Validator.require_presence_of",
+        "urllib3.packages.rfc3986.validators.Validator.validate",
+        "urllib3.packages.rfc3986.validators.authority_is_valid",
+        "urllib3.packages.rfc3986.validators.check_password",
+        "urllib3.packages.rfc3986.validators.ensure_components_are_valid",
+        "urllib3.packages.rfc3986.validators.ensure_one_of",
+        "urllib3.packages.rfc3986.validators.ensure_required_components_exist",
+        "urllib3.packages.rfc3986.validators.fragment_is_valid",
+        "urllib3.packages.rfc3986.validators.host_is_valid",
+        "urllib3.packages.rfc3986.validators.is_valid",
+        "urllib3.packages.rfc3986.validators.path_is_valid",
+        "urllib3.packages.rfc3986.validators.query_is_valid",
+        "urllib3.packages.rfc3986.validators.scheme_is_valid",
+        "urllib3.packages.rfc3986.validators.subauthority_component_is_valid",
+        "urllib3.packages.rfc3986.validators.valid_ipv4_host_address",
+        "urllib3.packages.six.add_metaclass",
+        "urllib3.packages.six.add_metaclass.wrapper",
+        "urllib3.packages.six.reraise",
+        "urllib3.util.ssl_.is_ipaddress",
+        "urllib3.util.url._encode_invalid_chars",
+        "urllib3.util.url.parse_url",
+        "urllib3.util.url.parse_url.idna_encode",
+        "urllib3.util.url.parse_url.to_input_type"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-qccp-gfcp-xxvc",
+      "package": "urllib3",
+      "version": "1.25.9",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "none",
+      "symbols": [],
+      "executed_in_tests": [
+        "urllib3"
+      ],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-v845-jxx5-vc9f",
+      "package": "urllib3",
+      "version": "1.25.9",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "urllib3.util.retry.Retry.__init__",
+        "urllib3.util.retry._RetryMeta.DEFAULT_REDIRECT_HEADERS_BLACKLIST"
+      ],
+      "executed_in_tests": [
+        "urllib3.util.retry.Retry.__init__"
+      ],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-vxq7-64xx-v4gw",
+      "package": "urllib3",
+      "version": "1.25.9",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "urllib3.response.HTTPResponse._update_chunk_length",
+        "urllib3.response.HTTPResponse.read_chunked"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    }
+  ]
+}

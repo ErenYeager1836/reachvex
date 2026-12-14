@@ -1,22 +1,31 @@
-"""Command-line entry point.
-
-At this milestone ``reachvex scan`` lists the advisories that affect a
-project's pinned dependencies. Reachability verdicts arrive with the call
-graph; until then every advisory is reported as ``unanalysed``.
-"""
+"""Command-line entry point: ``reachvex scan``."""
 
 from __future__ import annotations
 
 import argparse
-import json
+import os
 import sys
 from pathlib import Path
 
-from . import __version__, inventory
-from .models import Advisory
+from . import __version__, inventory, output
 from .osv import OsvApi, OsvDatabase
+from .pipeline import Options, scan
+from .reach import Verdict
+from .symbols import BUNDLED
 
 EXIT_OK, EXIT_FINDINGS, EXIT_ERROR = 0, 1, 2
+FORMATS = ("table", "json", "openvex", "cyclonedx", "sarif")
+FAIL_ON = {
+    "reachable": {Verdict.REACHABLE},
+    "possibly_reachable": {Verdict.REACHABLE, Verdict.POSSIBLY_REACHABLE},
+    "any": set(Verdict),
+    "never": set(),
+}
+
+
+def default_cache() -> Path:
+    base = os.environ.get("XDG_CACHE_HOME") or str(Path.home() / ".cache")
+    return Path(base) / "reachvex"
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -27,20 +36,62 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--version", action="version", version=f"reachvex {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    scan = sub.add_parser("scan", help="scan a project")
-    scan.add_argument("project", nargs="?", default=".", type=Path)
-    scan.add_argument(
+    scan_p = sub.add_parser("scan", help="scan a project")
+    scan_p.add_argument("project", nargs="?", default=".", type=Path)
+    scan_p.add_argument(
         "--deps",
-        help="dependency file (lockfile or requirements), or 'env' for the running "
-        "environment; default: discover in the project",
+        help="dependency file (lockfile or requirements), or 'env' for the environment that "
+        "--python names; default: discover in the project",
     )
-    scan.add_argument(
+    scan_p.add_argument(
+        "--python",
+        help="interpreter whose site-packages hold the dependencies; default: the project's "
+        ".venv, else the interpreter running reachvex",
+    )
+    scan_p.add_argument(
+        "--site-packages",
+        type=Path,
+        action="append",
+        default=[],
+        help="directory holding the installed dependencies; repeatable; overrides --python",
+    )
+    scan_p.add_argument(
         "--osv-db",
         type=Path,
-        help="offline OSV PyPI export (zip or directory); default: query api.osv.dev",
+        help="offline OSV PyPI export (zip or directory); default: api.osv.dev",
     )
-    scan.add_argument("--format", choices=("table", "json"), default="table")
-    scan.add_argument("-o", "--output", type=Path, help="write the report here instead of stdout")
+    scan_p.add_argument(
+        "--entry",
+        action="append",
+        default=[],
+        help="entry point (module or function name); repeatable; default: "
+        "every module and function of the project",
+    )
+    scan_p.add_argument(
+        "--include-tests", action="store_true", help="treat test code as entry points too"
+    )
+    scan_p.add_argument(
+        "--offline",
+        action="store_true",
+        help="never fetch fix commits; use only stored symbol data",
+    )
+    scan_p.add_argument(
+        "--symbols",
+        type=Path,
+        action="append",
+        default=[],
+        help="extra directory of curated symbol files; repeatable",
+    )
+    scan_p.add_argument("--cache-dir", type=Path, default=default_cache())
+    scan_p.add_argument("--product", help="product id for VEX output (default: pkg:generic/<dir>)")
+    scan_p.add_argument("--format", choices=FORMATS, default="table")
+    scan_p.add_argument("-o", "--output", type=Path, help="write the report here, not stdout")
+    scan_p.add_argument(
+        "--fail-on",
+        choices=tuple(FAIL_ON),
+        default="reachable",
+        help="exit 1 when a finding has this verdict or worse (default: reachable)",
+    )
     return parser
 
 
@@ -54,64 +105,42 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def _scan(args: argparse.Namespace) -> int:
+    project = args.project.resolve()
     if args.deps == "env":
         report = inventory.from_environment()
     elif args.deps:
         report = inventory.load(Path(args.deps))
     else:
-        report = inventory.discover(args.project)
+        report = inventory.discover(project)
     for name in report.unpinned:
         print(f"reachvex: warning: {name} is not pinned to one version; skipped", file=sys.stderr)
 
     source = OsvDatabase(args.osv_db) if args.osv_db else OsvApi()
-    advisories = source.query(report.inventory.packages)
-
-    text = (
-        render_json(advisories, report.inventory.source)
-        if args.format == "json"
-        else render_table(advisories)
+    options = Options(
+        python=args.python,
+        entries=args.entry,
+        include_tests=args.include_tests,
+        offline=args.offline,
+        cache=args.cache_dir,
+        curated=[*args.symbols, BUNDLED],
+        site_dirs=args.site_packages,
     )
+    result = scan(project, report.inventory, report.unpinned, source, options)
+
+    product = args.product or f"pkg:generic/{project.name}"
+    text = {
+        "table": lambda: output.render_table(result),
+        "json": lambda: output.render_json(result),
+        "openvex": lambda: output.render_openvex(result, product),
+        "cyclonedx": lambda: output.render_cyclonedx(result, product),
+        "sarif": lambda: output.render_sarif(result),
+    }[args.format]()
     if args.output:
         args.output.write_text(text, encoding="utf-8")
     else:
         sys.stdout.write(text)
-    return EXIT_FINDINGS if advisories else EXIT_OK
-
-
-def render_table(advisories: list[Advisory]) -> str:
-    if not advisories:
-        return "No known advisories affect the pinned dependencies.\n"
-    rows = [("PACKAGE", "VERSION", "ADVISORY", "FIX COMMITS", "SUMMARY")]
-    for a in advisories:
-        rows.append((a.package, a.version, a.id, str(len(a.fix_refs)), a.summary[:60]))
-    widths = [max(len(r[i]) for r in rows) for i in range(4)]
-    lines = [
-        "  ".join(c.ljust(w) for c, w in zip(r[:4], widths, strict=True)) + "  " + r[4]
-        for r in rows
-    ]
-    return "\n".join(lines) + "\n"
-
-
-def render_json(advisories: list[Advisory], source: str) -> str:
-    doc = {
-        "schema": "reachvex/report/v0",
-        "tool": {"name": "reachvex", "version": __version__},
-        "dependencies": source,
-        "advisories": [
-            {
-                "id": a.id,
-                "aliases": list(a.aliases),
-                "package": a.package,
-                "version": a.version,
-                "summary": a.summary,
-                "fixed_versions": list(a.fixed_versions),
-                "fix_refs": list(a.fix_refs),
-                "verdict": "unanalysed",
-            }
-            for a in advisories
-        ],
-    }
-    return json.dumps(doc, indent=2) + "\n"
+    failing = FAIL_ON[args.fail_on]
+    return EXIT_FINDINGS if any(f.verdict in failing for f in result.findings) else EXIT_OK
 
 
 if __name__ == "__main__":  # pragma: no cover
