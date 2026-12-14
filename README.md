@@ -1,6 +1,7 @@
 # reachvex
 
 [![CI](https://github.com/ErenYeager1836/reachvex/actions/workflows/ci.yml/badge.svg)](https://github.com/ErenYeager1836/reachvex/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/reachvex)](https://pypi.org/project/reachvex/)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
 [![Runtime dependencies: 0](https://img.shields.io/badge/runtime%20deps-0-brightgreen.svg)](pyproject.toml)
@@ -55,7 +56,7 @@ reachvex closes both gaps:
 ## Install and run
 
 ```console
-$ pipx install git+https://github.com/ErenYeager1836/reachvex
+$ pipx install reachvex
 $ cd your-project
 $ reachvex scan .                      # discovers uv.lock, poetry.lock, pylock.toml or requirements*.txt
 $ reachvex scan . --format openvex -o vex.json
