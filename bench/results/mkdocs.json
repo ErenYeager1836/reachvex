@@ -1,0 +1,1654 @@
+{
+  "project": "mkdocs",
+  "ref": "1.1.2",
+  "tests": "exit 1: Ran 16 tests in 0.003s |  | FAILED (errors=15)",
+  "stats": {
+    "seconds_osv": 1.57,
+    "seconds_symbols": 0.05,
+    "seconds_callgraph": 8.18,
+    "modules_parsed": 430,
+    "functions_analysed": 7290,
+    "edges": 111070,
+    "seconds_total": 10.4
+  },
+  "findings": [
+    {
+      "id": "GHSA-v3c5-jqr6-7qm8",
+      "package": "future",
+      "version": "0.18.2",
+      "verdict": "not_imported",
+      "symbol_confidence": "high",
+      "symbols": [
+        "future.backports.http.cookiejar.http2time",
+        "future.backports.http.cookiejar.iso2time"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-cpwx-vrp4-4pq7",
+      "package": "jinja2",
+      "version": "2.11.2",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "jinja2.filters.do_attr"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-g3rq-g295-4j3m",
+      "package": "jinja2",
+      "version": "2.11.2",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "jinja2.utils.urlize"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-h5c8-rqwp-cp95",
+      "package": "jinja2",
+      "version": "2.11.2",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "jinja2.filters.do_xmlattr"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-h75v-3vvj-5mfj",
+      "package": "jinja2",
+      "version": "2.11.2",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "jinja2.filters.do_xmlattr"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-q2x7-8rv6-6q7h",
+      "package": "jinja2",
+      "version": "2.11.2",
+      "verdict": "not_imported",
+      "symbol_confidence": "medium",
+      "symbols": [
+        "jinja2.sandbox.SandboxedEnvironment.call",
+        "jinja2.sandbox.SandboxedEnvironment.format_string",
+        "jinja2.sandbox.SandboxedEnvironment.getattr",
+        "jinja2.sandbox.SandboxedEnvironment.getitem",
+        "jinja2.sandbox.inspect_format_method"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-6hrg-qmvc-2xh8",
+      "package": "joblib",
+      "version": "0.15.1",
+      "verdict": "not_imported",
+      "symbol_confidence": "high",
+      "symbols": [
+        "joblib.parallel.Parallel.__call__"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-5wmx-573v-2qwq",
+      "package": "markdown",
+      "version": "3.2.2",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "markdown.extensions.md_in_html.HTMLExtractorExtra.parse_html_declaration",
+        "markdown.htmlparser.HTMLExtractor.parse_html_declaration"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-2jhm-w3mp-jcwr",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "nltk.pathsec.urlopen",
+        "nltk.pathsec.validate_network_url"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-2ww3-fxvq-293j",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "unreachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "nltk.corpus.reader.comparative_sents.ComparativeSentencesCorpusReader._read_comparison_block"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-3gq4-3j92-5w49",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "nltk.corpus.reader.api.CorpusReader.__init__",
+        "nltk.corpus.reader.panlex_lite.PanLexLiteCorpusReader.__init__",
+        "nltk.corpus.reader.util.find_corpus_fileids"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-3gqm-fcw5-w839",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "nltk.pathsec.urlopen",
+        "nltk.pathsec.validate_network_url"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-3h95-x772-4765",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "medium",
+      "symbols": [
+        "nltk.ccg.lexicon.augParseCategory",
+        "nltk.ccg.lexicon.fromstring",
+        "nltk.ccg.lexicon.matchBrackets",
+        "nltk.ccg.lexicon.nextCategory"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-469j-vmhf-r6v7",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "nltk.downloader.Downloader._download_package",
+        "nltk.downloader.Package.__init__"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-53pg-5qp8-mhvr",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "medium",
+      "symbols": [
+        "nltk.corpus.reader.wordnet.Synset.hypernym_distances",
+        "nltk.corpus.reader.wordnet.Synset.hypernym_paths",
+        "nltk.corpus.reader.wordnet.Synset.max_depth",
+        "nltk.corpus.reader.wordnet.Synset.min_depth",
+        "nltk.corpus.reader.wordnet.WordNetCorpusReader._synset_from_pos_and_line"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-568f-pv23-39p4",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "medium",
+      "symbols": [
+        "nltk.corpus.reader.framenet.FramenetCorpusReader._lu_file",
+        "nltk.corpus.reader.framenet.FramenetCorpusReader.doc",
+        "nltk.corpus.reader.framenet.FramenetCorpusReader.frame_by_name",
+        "nltk.corpus.reader.nkjp.NKJPCorpusReader.add_root"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-59f9-gqg8-mqpj",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "medium",
+      "symbols": [
+        "nltk.chunk.named_entity.Maxent_NE_Chunker.__init__",
+        "nltk.chunk.named_entity.Maxent_NE_Chunker.save_params",
+        "nltk.chunk.named_entity.NEChunkParser._parse_to_tagged",
+        "nltk.classify.maxent.save_maxent_params"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-5wp5-5229-5g6q",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "nltk.downloader.Downloader._pkg_status"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-63wh-5r5m-wxr7",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "nltk.tree.tree.Tree.fromlist"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-68j8-pq59-fqgm",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "none",
+      "symbols": [],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-6hm5-jgcp-p838",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "none",
+      "symbols": [],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-6hwm-xvph-95vm",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "nltk.parse.dependencygraph.dot2img",
+        "nltk.translate.api.AlignedSent._repr_svg_"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-6ww7-3frv-cqxh",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "nltk.pathsec.urlopen"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-72r2-7mfr-5xr9",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "nltk.data.FileSystemPathPointer.open",
+        "nltk.data.OpenOnDemandZipFile.read"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-7mxv-7h3q-9324",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "nltk.parse.dependencygraph.dot2img"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-7p94-766c-hgjp",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "nltk.downloader._unzip_iter"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-848c-c2cx-j7qx",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "none",
+      "symbols": [],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-8846-p9w9-5frf",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "nltk.util.acyclic_branches_depth_first",
+        "nltk.util.acyclic_depth_first",
+        "nltk.util.acyclic_dic2tree"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-89p3-fcch-88ph",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "nltk.ccg.lexicon.augParseCategory",
+        "nltk.ccg.lexicon.matchBrackets",
+        "nltk.ccg.lexicon.nextCategory"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-8fx7-8jr8-84rv",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "medium",
+      "symbols": [
+        "nltk.parse.recursivedescent.SteppingRecursiveDescentParser.__init__",
+        "nltk.parse.recursivedescent.SteppingRecursiveDescentParser.parse",
+        "nltk.tokenize.destructive.NLTKWordTokenizer.span_tokenize",
+        "nltk.tokenize.legality_principle.LegalitySyllableTokenizer.tokenize",
+        "nltk.tokenize.treebank.TreebankWordTokenizer.span_tokenize"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-8mgp-746c-j5xp",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "low",
+      "symbols": [
+        "nltk.chunk.named_entity.Maxent_NE_Chunker.__init__",
+        "nltk.chunk.named_entity.Maxent_NE_Chunker.save_params",
+        "nltk.chunk.named_entity.NEChunkParser._parse_to_tagged",
+        "nltk.classify.maxent.save_maxent_params",
+        "nltk.parse.transitionparser.TransitionParser.parse",
+        "nltk.parse.transitionparser.TransitionParser.train",
+        "nltk.picklesec.AllowlistUnpickler._module_denied",
+        "nltk.tag.crf.CRFTagger.set_model_file",
+        "nltk.tag.crf.CRFTagger.train",
+        "nltk.tag.hunpos.HunposTagger.__init__",
+        "nltk.tag.hunpos.HunposTagger.tag",
+        "nltk.tag.perceptron.AveragedPerceptron.load",
+        "nltk.tag.perceptron.AveragedPerceptron.save",
+        "nltk.tag.perceptron.PerceptronTagger.__init__",
+        "nltk.tag.perceptron.PerceptronTagger.load_from_json",
+        "nltk.tag.perceptron.PerceptronTagger.param_files",
+        "nltk.tag.perceptron.PerceptronTagger.save_to_json",
+        "nltk.tag.perceptron._authorize_private_dir",
+        "nltk.tag.perceptron._open_private_model_dir",
+        "nltk.tag.stanford.StanfordTagger.__init__",
+        "nltk.tag.stanford.StanfordTagger.tag_sents"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-8mpw-7fpc-4gqj",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "medium",
+      "symbols": [
+        "nltk.corpus.reader.pl196x.TEICorpusView._parse_tag",
+        "nltk.corpus.reader.pl196x.TEICorpusView.read_block",
+        "nltk.corpus.reader.util.read_sexpr_block",
+        "nltk.corpus.reader.xmldocs.XMLCorpusView._read_xml_fragment",
+        "nltk.stem.porter.PorterStemmer._contains_vowel",
+        "nltk.stem.porter.PorterStemmer._measure"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-97qj-x29f-37w7",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "medium",
+      "symbols": [
+        "nltk.chunk.named_entity.load_ace_file",
+        "nltk.downloader.Collection.fromxml",
+        "nltk.downloader.Package.fromxml",
+        "nltk.downloader._find_collections",
+        "nltk.downloader._find_packages",
+        "nltk.internals.ElementWrapper.__init__"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-9ffx-rrgx-mhgx",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "medium",
+      "symbols": [
+        "nltk.classify.weka.ARFF_Formatter.__init__",
+        "nltk.classify.weka.ARFF_Formatter.data_section",
+        "nltk.classify.weka.ARFF_Formatter.from_train",
+        "nltk.classify.weka.ARFF_Formatter.header_section",
+        "nltk.classify.weka.ARFF_Formatter.labels",
+        "nltk.classify.weka.ARFF_Formatter.write"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-9r6g-266r-89x4",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "medium",
+      "symbols": [
+        "nltk.internals.java",
+        "nltk.parse.malt.MaltParser.generate_malt_command",
+        "nltk.tag.perceptron.PerceptronTagger.load_from_json",
+        "nltk.tag.perceptron.PerceptronTagger.save_to_json"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-cc5r-64rf-75hg",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "low",
+      "symbols": [
+        "nltk.classify.megam.config_megam",
+        "nltk.classify.tadm.config_tadm",
+        "nltk.inference.prover9.Prover9Parent._find_binary",
+        "nltk.inference.prover9.Prover9Parent.config_prover9",
+        "nltk.internals._path_components",
+        "nltk.internals._path_dirs_iter",
+        "nltk.internals._plain_location",
+        "nltk.internals.absolute_tool_dir",
+        "nltk.internals.config_java",
+        "nltk.internals.find_binary_absolute",
+        "nltk.internals.find_file_iter",
+        "nltk.internals.java",
+        "nltk.parse.dependencygraph.dot2img",
+        "nltk.pathsec._resolve_private",
+        "nltk.pathsec._resolve_trusted_nonposix",
+        "nltk.pathsec.is_private_dir",
+        "nltk.pathsec.resolve_trusted_executable",
+        "nltk.tag.hunpos.HunposTagger.__init__",
+        "nltk.tokenize.repp.ReppTokenizer.find_repptokenizer",
+        "nltk.translate.api.AlignedSent._repr_svg_"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-cgvx-9447-vcch",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "none",
+      "symbols": [],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-cj8f-5fp3-6m88",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "nltk.corpus.reader.xmldocs.XMLCorpusView.read_block",
+        "nltk.data.SeekableUnicodeStreamReader.readline",
+        "nltk.redos.check_pattern"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-cw6x-m8jw-qmrh",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "medium",
+      "symbols": [
+        "nltk.featstruct.FeatStructReader.read_value",
+        "nltk.inference.resolution.Clause.unify",
+        "nltk.inference.resolution.ResolutionProver._attempt_proof",
+        "nltk.inference.resolution._iterate_first",
+        "nltk.inference.resolution._iterate_second",
+        "nltk.sem.logic.LogicParser.attempt_BooleanExpression",
+        "nltk.tree.tree.Tree.fromstring"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-f2h2-f4fc-p978",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "medium",
+      "symbols": [
+        "nltk.toolbox.ToolboxSettings.parse",
+        "nltk.toolbox._sort_fields",
+        "nltk.toolbox._to_settings_string",
+        "nltk.toolbox.add_blank_lines",
+        "nltk.toolbox.add_default_fields",
+        "nltk.toolbox.remove_blanks"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-f794-5jv7-7672",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "medium",
+      "symbols": [
+        "nltk.pathsec.ZipFile.__init__",
+        "nltk.pathsec.ZipFile.extract",
+        "nltk.pathsec.ZipFile.extractall",
+        "nltk.pathsec._hardened_open",
+        "nltk.pathsec.validate_path",
+        "nltk.pathsec.validate_zip_archive",
+        "nltk.pathsec.validate_zip_archive._audit"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-f8m6-h2c7-8h9x",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "nltk.tokenize.punkt.PunktLanguageVars.period_context_re",
+        "nltk.tokenize.punkt.PunktSentenceTokenizer._slices_from_text",
+        "nltk.tokenize.punkt.PunktSentenceTokenizer.debug_decisions"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-ff5c-cp5c-9wjf",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "low",
+      "symbols": [
+        "nltk.grammar.CFG.remove_unitary_rules",
+        "nltk.parse.generate._generate_all",
+        "nltk.parse.nonprojectivedependencyparser.NonprojectiveDependencyParser.__init__",
+        "nltk.parse.nonprojectivedependencyparser.NonprojectiveDependencyParser.parse",
+        "nltk.parse.recursivedescent.RecursiveDescentParser.__init__",
+        "nltk.parse.recursivedescent.RecursiveDescentParser._expand",
+        "nltk.parse.recursivedescent.RecursiveDescentParser._match",
+        "nltk.parse.recursivedescent.RecursiveDescentParser._parse",
+        "nltk.parse.recursivedescent.RecursiveDescentParser.parse",
+        "nltk.parse.recursivedescent.SteppingRecursiveDescentParser.expand",
+        "nltk.parse.shiftreduce.ShiftReduceParser.__init__",
+        "nltk.parse.shiftreduce.ShiftReduceParser.parse",
+        "nltk.parse.viterbi.ViterbiParser.__init__",
+        "nltk.parse.viterbi.ViterbiParser._match_rhs",
+        "nltk.parse.viterbi.ViterbiParser.parse",
+        "nltk.tokenize.regexp.RegexpTokenizer.__init__",
+        "nltk.tokenize.regexp.RegexpTokenizer.tokenize"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-ffj6-66c4-86gw",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "nltk.downloader.Downloader._download_package",
+        "nltk.downloader._check_package",
+        "nltk.downloader._unzip_iter"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-ffr9-mgrr-wcvr",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "medium",
+      "symbols": [
+        "nltk.parse.recursivedescent.SteppingRecursiveDescentParser.__init__",
+        "nltk.parse.recursivedescent.SteppingRecursiveDescentParser.parse",
+        "nltk.tokenize.destructive.NLTKWordTokenizer.span_tokenize",
+        "nltk.tokenize.legality_principle.LegalitySyllableTokenizer.tokenize",
+        "nltk.tokenize.treebank.TreebankWordTokenizer.span_tokenize"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-fg7f-2386-8897",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "none",
+      "symbols": [],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-gfwx-w7gr-fvh7",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "not_imported",
+      "symbol_confidence": "high",
+      "symbols": [
+        "nltk.app.wordnet_app.page_from_reference"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-h8wq-7xc4-p3qx",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "unreachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "nltk.util.filestring"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-j456-xh4h-cpf2",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "nltk.classify.weka.WekaClassifier.__init__",
+        "nltk.classify.weka.WekaClassifier._classify_many",
+        "nltk.classify.weka.WekaClassifier.train"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-jm6w-m3j8-898g",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "not_imported",
+      "symbol_confidence": "high",
+      "symbols": [
+        "nltk.app.wordnet_app.wnb"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-m42h-3232-vpv3",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "low",
+      "symbols": [
+        "nltk.corpus.reader.api.CorpusReader.open",
+        "nltk.corpus.reader.mte.MTECorpusReader.lemma_paras",
+        "nltk.corpus.reader.mte.MTECorpusReader.lemma_sents",
+        "nltk.corpus.reader.mte.MTECorpusReader.lemma_words",
+        "nltk.corpus.reader.mte.MTECorpusReader.paras",
+        "nltk.corpus.reader.mte.MTECorpusReader.sents",
+        "nltk.corpus.reader.mte.MTECorpusReader.tagged_paras",
+        "nltk.corpus.reader.mte.MTECorpusReader.tagged_sents",
+        "nltk.corpus.reader.mte.MTECorpusReader.tagged_words",
+        "nltk.corpus.reader.mte.MTECorpusReader.words",
+        "nltk.data.FileSystemPathPointer.open",
+        "nltk.data.OpenOnDemandZipFile.__init__",
+        "nltk.data.OpenOnDemandZipFile.read",
+        "nltk.data._open",
+        "nltk.downloader._find_packages",
+        "nltk.downloader._unzip_iter",
+        "nltk.util.filestring"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-m4rf-3fr8-xwx3",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "nltk.internals._validate_java_options",
+        "nltk.internals.java"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-p3m8-78j2-g5p3",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "medium",
+      "symbols": [
+        "nltk.downloader.Downloader._download_package",
+        "nltk.pathsec.validate_network_url",
+        "nltk.pathsec.validate_path",
+        "nltk.pathsec.validate_zip_archive",
+        "nltk.pathsec.validate_zip_archive._audit"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-p4gq-832x-fm9v",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "nltk.data._reject_unsafe_no_protocol",
+        "nltk.data.find",
+        "nltk.data.normalize_resource_url"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-p4rw-rvv2-7xwr",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "low",
+      "symbols": [
+        "nltk.chunk.named_entity.load_ace_file",
+        "nltk.corpus.reader.crubadan.CrubadanCorpusReader._load_lang_mapping_data",
+        "nltk.corpus.reader.crubadan.CrubadanCorpusReader._load_lang_ngrams",
+        "nltk.corpus.reader.ipipan.IPIPANCorpusReader._get_tag",
+        "nltk.corpus.reader.lin.LinThesaurusCorpusReader.__init__",
+        "nltk.corpus.reader.mte.MTECorpusReader.lemma_paras",
+        "nltk.corpus.reader.mte.MTECorpusReader.lemma_sents",
+        "nltk.corpus.reader.mte.MTECorpusReader.lemma_words",
+        "nltk.corpus.reader.mte.MTECorpusReader.paras",
+        "nltk.corpus.reader.mte.MTECorpusReader.sents",
+        "nltk.corpus.reader.mte.MTECorpusReader.tagged_paras",
+        "nltk.corpus.reader.mte.MTECorpusReader.tagged_sents",
+        "nltk.corpus.reader.mte.MTECorpusReader.tagged_words",
+        "nltk.corpus.reader.mte.MTECorpusReader.words",
+        "nltk.corpus.reader.mte.MTEFileReader.__init__",
+        "nltk.corpus.reader.nkjp.XML_Tool.__init__",
+        "nltk.corpus.reader.nkjp.XML_Tool.build_preprocessed_file",
+        "nltk.corpus.reader.pl196x.Pl196xCorpusReader._init_textids",
+        "nltk.corpus.reader.xmldocs.XMLCorpusView._detect_encoding",
+        "nltk.pathsec.open",
+        "nltk.toolbox.StandardFormat.open"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-q4c8-9gwf-255x",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "nltk.corpus.reader.xmldocs.XMLCorpusView.read_block",
+        "nltk.data.SeekableUnicodeStreamReader.readline",
+        "nltk.redos.check_pattern"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-qvv7-cg9c-w4x3",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "none",
+      "symbols": [],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-qx2g-xrx7-vfh8",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "nltk.tokenize.casual.TweetTokenizer.WORD_RE"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-r53h-rw34-8h97",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "nltk.tree.transforms.chomsky_normal_form"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-r6gq-whwq-mvg9",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "low",
+      "symbols": [
+        "nltk.corpus.reader.api.CorpusReader.open",
+        "nltk.data._open",
+        "nltk.pathsec.ZipFile.extract",
+        "nltk.pathsec.ZipFile.extractall",
+        "nltk.pathsec._ValidatingRedirectHandler.redirect_request",
+        "nltk.pathsec._get_allowed_roots",
+        "nltk.pathsec._get_validating_opener",
+        "nltk.pathsec._resolve_hostname",
+        "nltk.pathsec.urlopen",
+        "nltk.pathsec.validate_network_url",
+        "nltk.pathsec.validate_path",
+        "nltk.pathsec.validate_zip_archive",
+        "nltk.pathsec.validate_zip_archive._audit"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-rf74-v2fm-23pw",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "nltk.jsontags.JSONTaggedDecoder.decode",
+        "nltk.jsontags.JSONTaggedDecoder.decode_obj"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-rh8m-wqhc-qmrf",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "nltk.parse.dependencygraph.DependencyGraph._tree",
+        "nltk.parse.dependencygraph.DependencyGraph.tree",
+        "nltk.parse.dependencygraph.DependencyGraph.triples"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-rhp5-r9x4-f5g2",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "nltk.parse.transitionparser.TransitionParser.parse"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-rqjh-jp2r-59cj",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "medium",
+      "symbols": [
+        "nltk.parse.malt.malt_regex_tagger",
+        "nltk.sem.glue.Glue.get_pos_tagger",
+        "nltk.tag.brill.BrillTagger.print_template_statistics.print_train_stats",
+        "nltk.tbl.demo.postag"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-rrv8-h7p8-rx55",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "nltk.text.Text.findall",
+        "nltk.text.TokenSearcher.findall"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-v8f3-6phw-6mh9",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "medium",
+      "symbols": [
+        "nltk.corpus.reader.conll.ConllCorpusReader._get_srl_instances",
+        "nltk.corpus.reader.conll.ConllSRLInstance.__init__",
+        "nltk.corpus.reader.timit.TimitCorpusReader.phone_trees",
+        "nltk.corpus.reader.xmldocs.XMLCorpusView._read_xml_fragment"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-vp2x-qp44-57v7",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "medium",
+      "symbols": [
+        "nltk.corpus.reader.pl196x.TEICorpusView._parse_tag",
+        "nltk.corpus.reader.pl196x.TEICorpusView.read_block",
+        "nltk.corpus.reader.util.read_sexpr_block",
+        "nltk.corpus.reader.xmldocs.XMLCorpusView._read_xml_fragment",
+        "nltk.stem.porter.PorterStemmer._contains_vowel",
+        "nltk.stem.porter.PorterStemmer._measure"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-w3pv-xfw4-ghr7",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "nltk.sem.logic.read_type"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-w3v8-gmh9-3wv7",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "medium",
+      "symbols": [
+        "nltk.chunk.regexp.ChunkString.xform",
+        "nltk.chunk.regexp.RegexpChunkRule.__init__",
+        "nltk.tag.sequential.RegexpTagger.__init__",
+        "nltk.tag.sequential.RegexpTagger.choose_tag",
+        "nltk.text.Text.findall",
+        "nltk.text.TokenSearcher.findall",
+        "nltk.tgrep._tgrep_node_action",
+        "nltk.tokenize.regexp.RegexpTokenizer._check_regexp",
+        "nltk.tokenize.regexp.RegexpTokenizer.span_tokenize",
+        "nltk.tokenize.util.regexp_span_tokenize"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-ww6m-cw3f-q94g",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "medium",
+      "symbols": [
+        "nltk.corpus.reader.pl196x.TEICorpusView._parse_tag",
+        "nltk.corpus.reader.pl196x.TEICorpusView.read_block",
+        "nltk.corpus.reader.util.read_sexpr_block",
+        "nltk.corpus.reader.xmldocs.XMLCorpusView._read_xml_fragment",
+        "nltk.stem.porter.PorterStemmer._contains_vowel",
+        "nltk.stem.porter.PorterStemmer._measure"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-x5ph-mj9p-rfr8",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "nltk.corpus.reader.util.StreamBackedCorpusView._open",
+        "nltk.corpus.reader.util.find_corpus_fileids"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-x99w-6fgc-pmfw",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "nltk.parse.transitionparser.TransitionParser.parse",
+        "nltk.picklesec.AllowlistUnpickler.find_class",
+        "nltk.tokenize.punkt.punkt_pickle_load"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-xfcv-m889-fmqg",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "nltk.parse.dependencygraph.DependencyGraph._tree",
+        "nltk.parse.dependencygraph.DependencyGraph.tree",
+        "nltk.parse.dependencygraph.DependencyGraph.triples"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-xh95-f55m-82fw",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "none",
+      "symbols": [],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "PYSEC-2026-99",
+      "package": "nltk",
+      "version": "3.5",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "none",
+      "symbols": [],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-8q59-q68h-6hv4",
+      "package": "pyyaml",
+      "version": "5.3.1",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "none",
+      "symbols": [],
+      "executed_in_tests": [
+        "yaml"
+      ],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-3hv7-mjh2-fv65",
+      "package": "tornado",
+      "version": "6.0.4",
+      "verdict": "reachable",
+      "symbol_confidence": "low",
+      "symbols": [
+        "tornado.auth.OpenIdMixin._on_authentication_verified",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient._curl_create",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient._curl_setup_request",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient._curl_setup_request.ioctl",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient._curl_setup_request.write_function",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient._finish",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient._handle_force_timeout",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient._process_queue",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient.close",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient.initialize",
+        "tornado.escape.parse_qs_bytes",
+        "tornado.http1connection.HTTP1Connection._read_body_until_close",
+        "tornado.http1connection.HTTP1Connection._read_message",
+        "tornado.http1connection.HTTP1Connection.read_response",
+        "tornado.http1connection._ExceptionLoggingContext.__exit__",
+        "tornado.http1connection._GzipMessageDelegate.__init__",
+        "tornado.http1connection._GzipMessageDelegate.data_received",
+        "tornado.httputil.HTTPHeaders.__delitem__",
+        "tornado.httputil.HTTPHeaders.__getitem__",
+        "tornado.httputil.HTTPHeaders.__init__",
+        "tornado.httputil.HTTPHeaders.__iter__",
+        "tornado.httputil.HTTPHeaders.__len__",
+        "tornado.httputil.HTTPHeaders.__setitem__",
+        "tornado.httputil.HTTPHeaders.add",
+        "tornado.httputil.HTTPHeaders.parse_line",
+        "tornado.httputil.HTTPServerRequest.__init__",
+        "tornado.httputil._parseparam",
+        "tornado.httputil.doctests",
+        "tornado.httputil.parse_body_arguments",
+        "tornado.httputil.parse_multipart_form_data",
+        "tornado.iostream.BaseIOStream._read_to_buffer",
+        "tornado.iostream.BaseIOStream.close",
+        "tornado.routing._RoutingDelegate.on_connection_close",
+        "tornado.simple_httpclient._HTTPConnection.finish",
+        "tornado.util._websocket_mask_python",
+        "tornado.web.RequestHandler.send_error",
+        "tornado.web.RequestHandler.set_cookie",
+        "tornado.web.RequestHandler.set_status",
+        "tornado.web.RequestHandler.write_error",
+        "tornado.web.StaticFileHandler.initialize",
+        "tornado.web.StaticFileHandler.validate_absolute_path",
+        "tornado.websocket.WebSocketProtocol13.periodic_ping"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-3x9g-8vmp-wqvf",
+      "package": "tornado",
+      "version": "6.0.4",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "none",
+      "symbols": [],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-5cjw-f85j-cv6r",
+      "package": "tornado",
+      "version": "6.0.4",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "tornado.web.RedirectHandler.get",
+        "tornado.web._is_protocol_relative",
+        "tornado.web._scheme_and_netloc"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-753j-mpmx-qq6g",
+      "package": "tornado",
+      "version": "6.0.4",
+      "verdict": "reachable",
+      "symbol_confidence": "medium",
+      "symbols": [
+        "tornado.http1connection.HTTP1Connection._can_keep_alive",
+        "tornado.http1connection.HTTP1Connection._read_body",
+        "tornado.http1connection.HTTP1Connection.write_headers",
+        "tornado.httputil.HTTPHeaders.parse_line"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-78cv-mqj4-43f7",
+      "package": "tornado",
+      "version": "6.0.4",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "tornado.web.RequestHandler.set_cookie"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-7cx3-6m66-7c5m",
+      "package": "tornado",
+      "version": "6.0.4",
+      "verdict": "reachable",
+      "symbol_confidence": "medium",
+      "symbols": [
+        "tornado.httputil.parse_body_arguments",
+        "tornado.httputil.parse_multipart_form_data",
+        "tornado.web.RequestHandler._execute",
+        "tornado.web._HandlerDelegate.finish"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-8423-8fgw-73vq",
+      "package": "tornado",
+      "version": "6.0.4",
+      "verdict": "reachable",
+      "symbol_confidence": "low",
+      "symbols": [
+        "tornado.auth.OpenIdMixin._on_authentication_verified",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient._curl_create",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient._curl_setup_request",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient._curl_setup_request.ioctl",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient._finish",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient._handle_force_timeout",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient._process_queue",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient.close",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient.initialize",
+        "tornado.escape.parse_qs_bytes",
+        "tornado.http1connection.HTTP1Connection.read_response",
+        "tornado.http1connection._ExceptionLoggingContext.__exit__",
+        "tornado.http1connection._GzipMessageDelegate.__init__",
+        "tornado.http1connection._GzipMessageDelegate.data_received",
+        "tornado.httputil.HTTPHeaders.__delitem__",
+        "tornado.httputil.HTTPHeaders.__getitem__",
+        "tornado.httputil.HTTPHeaders.__init__",
+        "tornado.httputil.HTTPHeaders.__iter__",
+        "tornado.httputil.HTTPHeaders.__len__",
+        "tornado.httputil.HTTPHeaders.__setitem__",
+        "tornado.httputil.HTTPHeaders.add",
+        "tornado.httputil.HTTPHeaders.parse_line",
+        "tornado.httputil.HTTPServerRequest.__init__",
+        "tornado.httputil._parseparam",
+        "tornado.httputil.doctests",
+        "tornado.httputil.parse_body_arguments",
+        "tornado.httputil.parse_multipart_form_data",
+        "tornado.routing._RoutingDelegate.on_connection_close",
+        "tornado.simple_httpclient._HTTPConnection.finish",
+        "tornado.util._websocket_mask_python",
+        "tornado.web.RequestHandler.send_error",
+        "tornado.web.RequestHandler.set_cookie",
+        "tornado.web.RequestHandler.set_status",
+        "tornado.web.RequestHandler.write_error",
+        "tornado.websocket.WebSocketProtocol13.periodic_ping"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-8w49-h785-mj3c",
+      "package": "tornado",
+      "version": "6.0.4",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "tornado.httputil._unquote_cookie"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-c2m8-h5v5-343r",
+      "package": "tornado",
+      "version": "6.0.4",
+      "verdict": "reachable",
+      "symbol_confidence": "low",
+      "symbols": [
+        "tornado.auth.OpenIdMixin._on_authentication_verified",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient._curl_create",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient._curl_setup_request",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient._curl_setup_request.ioctl",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient._curl_setup_request.write_function",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient._finish",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient._handle_force_timeout",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient._process_queue",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient.close",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient.initialize",
+        "tornado.escape.parse_qs_bytes",
+        "tornado.http1connection.HTTP1Connection._read_body_until_close",
+        "tornado.http1connection.HTTP1Connection._read_message",
+        "tornado.http1connection.HTTP1Connection.read_response",
+        "tornado.http1connection._ExceptionLoggingContext.__exit__",
+        "tornado.http1connection._GzipMessageDelegate.__init__",
+        "tornado.http1connection._GzipMessageDelegate.data_received",
+        "tornado.httputil.HTTPHeaders.__delitem__",
+        "tornado.httputil.HTTPHeaders.__getitem__",
+        "tornado.httputil.HTTPHeaders.__init__",
+        "tornado.httputil.HTTPHeaders.__iter__",
+        "tornado.httputil.HTTPHeaders.__len__",
+        "tornado.httputil.HTTPHeaders.__setitem__",
+        "tornado.httputil.HTTPHeaders.add",
+        "tornado.httputil.HTTPHeaders.parse_line",
+        "tornado.httputil.HTTPServerRequest.__init__",
+        "tornado.httputil._parseparam",
+        "tornado.httputil.doctests",
+        "tornado.httputil.parse_body_arguments",
+        "tornado.httputil.parse_multipart_form_data",
+        "tornado.iostream.BaseIOStream._read_to_buffer",
+        "tornado.iostream.BaseIOStream.close",
+        "tornado.routing._RoutingDelegate.on_connection_close",
+        "tornado.simple_httpclient._HTTPConnection.finish",
+        "tornado.util._websocket_mask_python",
+        "tornado.web.RequestHandler.send_error",
+        "tornado.web.RequestHandler.set_cookie",
+        "tornado.web.RequestHandler.set_status",
+        "tornado.web.RequestHandler.write_error",
+        "tornado.web.StaticFileHandler.initialize",
+        "tornado.web.StaticFileHandler.validate_absolute_path",
+        "tornado.websocket.WebSocketProtocol13.periodic_ping"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-c98p-7wgm-6p64",
+      "package": "tornado",
+      "version": "6.0.4",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "tornado.httputil._parseparam"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-chx6-46f5-w4vp",
+      "package": "tornado",
+      "version": "6.0.4",
+      "verdict": "reachable",
+      "symbol_confidence": "low",
+      "symbols": [
+        "tornado.auth.OpenIdMixin._on_authentication_verified",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient._curl_create",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient._curl_setup_request",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient._curl_setup_request.ioctl",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient._curl_setup_request.write_function",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient._finish",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient._handle_force_timeout",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient._process_queue",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient.close",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient.initialize",
+        "tornado.curl_httpclient._CurlStreamingBuffer.__init__",
+        "tornado.curl_httpclient._CurlStreamingBuffer.write",
+        "tornado.escape.parse_qs_bytes",
+        "tornado.http1connection.HTTP1Connection._read_body_until_close",
+        "tornado.http1connection.HTTP1Connection._read_message",
+        "tornado.http1connection.HTTP1Connection.read_response",
+        "tornado.http1connection._ExceptionLoggingContext.__exit__",
+        "tornado.http1connection._GzipMessageDelegate.__init__",
+        "tornado.http1connection._GzipMessageDelegate.data_received",
+        "tornado.httputil.HTTPHeaders.__delitem__",
+        "tornado.httputil.HTTPHeaders.__getitem__",
+        "tornado.httputil.HTTPHeaders.__init__",
+        "tornado.httputil.HTTPHeaders.__iter__",
+        "tornado.httputil.HTTPHeaders.__len__",
+        "tornado.httputil.HTTPHeaders.__setitem__",
+        "tornado.httputil.HTTPHeaders.add",
+        "tornado.httputil.HTTPHeaders.parse_line",
+        "tornado.httputil.HTTPServerRequest.__init__",
+        "tornado.httputil._parseparam",
+        "tornado.httputil.doctests",
+        "tornado.httputil.parse_body_arguments",
+        "tornado.httputil.parse_multipart_form_data",
+        "tornado.iostream.BaseIOStream._read_to_buffer",
+        "tornado.iostream.BaseIOStream.close",
+        "tornado.routing._RoutingDelegate.on_connection_close",
+        "tornado.simple_httpclient._HTTPConnection.finish",
+        "tornado.util._websocket_mask_python",
+        "tornado.web.RequestHandler.send_error",
+        "tornado.web.RequestHandler.set_cookie",
+        "tornado.web.RequestHandler.set_status",
+        "tornado.web.RequestHandler.write_error",
+        "tornado.web.StaticFileHandler.initialize",
+        "tornado.web.StaticFileHandler.validate_absolute_path",
+        "tornado.websocket.WebSocketProtocol13.periodic_ping"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-cx3h-4qpv-8hc9",
+      "package": "tornado",
+      "version": "6.0.4",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "none",
+      "symbols": [],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-hj3f-6gcp-jg8j",
+      "package": "tornado",
+      "version": "6.0.4",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "tornado.web.StaticFileHandler.validate_absolute_path"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-jhmp-mqwm-3gq8",
+      "package": "tornado",
+      "version": "6.0.4",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "tornado.httputil._parseparam"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-mgf9-4vpg-hj56",
+      "package": "tornado",
+      "version": "6.0.4",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "none",
+      "symbols": [],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-mpf4-983q-p7j4",
+      "package": "tornado",
+      "version": "6.0.4",
+      "verdict": "reachable",
+      "symbol_confidence": "low",
+      "symbols": [
+        "tornado.auth.OpenIdMixin._on_authentication_verified",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient._curl_create",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient._curl_setup_request",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient._curl_setup_request.ioctl",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient._finish",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient._handle_force_timeout",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient._process_queue",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient.close",
+        "tornado.curl_httpclient.CurlAsyncHTTPClient.initialize",
+        "tornado.escape.parse_qs_bytes",
+        "tornado.http1connection.HTTP1Connection.read_response",
+        "tornado.http1connection._ExceptionLoggingContext.__exit__",
+        "tornado.http1connection._GzipMessageDelegate.__init__",
+        "tornado.http1connection._GzipMessageDelegate.data_received",
+        "tornado.httputil.HTTPHeaders.__delitem__",
+        "tornado.httputil.HTTPHeaders.__getitem__",
+        "tornado.httputil.HTTPHeaders.__init__",
+        "tornado.httputil.HTTPHeaders.__iter__",
+        "tornado.httputil.HTTPHeaders.__len__",
+        "tornado.httputil.HTTPHeaders.__setitem__",
+        "tornado.httputil.HTTPHeaders.add",
+        "tornado.httputil.HTTPHeaders.parse_line",
+        "tornado.httputil.HTTPServerRequest.__init__",
+        "tornado.httputil._parseparam",
+        "tornado.httputil.doctests",
+        "tornado.httputil.parse_body_arguments",
+        "tornado.httputil.parse_multipart_form_data",
+        "tornado.routing._RoutingDelegate.on_connection_close",
+        "tornado.simple_httpclient._HTTPConnection.finish",
+        "tornado.util._websocket_mask_python",
+        "tornado.web.RequestHandler.send_error",
+        "tornado.web.RequestHandler.set_cookie",
+        "tornado.web.RequestHandler.set_status",
+        "tornado.web.RequestHandler.write_error",
+        "tornado.websocket.WebSocketProtocol13.periodic_ping"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-pcg2-g6cj-q92c",
+      "package": "tornado",
+      "version": "6.0.4",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "tornado.httputil.HTTPHeaders.__init__",
+        "tornado.httputil.HTTPHeaders.add",
+        "tornado.httputil.HTTPHeaders.parse_line"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-pr2v-jx2c-wg9f",
+      "package": "tornado",
+      "version": "6.0.4",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "tornado.web.RequestHandler.send_error",
+        "tornado.web.RequestHandler.set_status",
+        "tornado.web.RequestHandler.write_error"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-pw6j-qg29-8w7f",
+      "package": "tornado",
+      "version": "6.0.4",
+      "verdict": "possibly_reachable",
+      "symbol_confidence": "none",
+      "symbols": [],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-pw9p-v7r6-gx4p",
+      "package": "tornado",
+      "version": "6.0.4",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "tornado.web.RedirectHandler.get",
+        "tornado.web.StaticFileHandler.validate_absolute_path",
+        "tornado.web._is_protocol_relative"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-qjxf-f2mg-c6mc",
+      "package": "tornado",
+      "version": "6.0.4",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "tornado.httputil.doctests",
+        "tornado.httputil.parse_body_arguments",
+        "tornado.httputil.parse_multipart_form_data"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-qppv-j76h-2rpx",
+      "package": "tornado",
+      "version": "6.0.4",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "tornado.http1connection.HTTP1Connection._read_body",
+        "tornado.http1connection.HTTP1Connection._read_chunked_body",
+        "tornado.http1connection.HTTP1Connection.write_headers"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-r4j5-9xpp-3985",
+      "package": "tornado",
+      "version": "6.0.4",
+      "verdict": "reachable",
+      "symbol_confidence": "low",
+      "symbols": [
+        "tornado.http1connection.HTTP1Connection._read_body_until_close",
+        "tornado.http1connection.HTTP1Connection._read_chunked_body",
+        "tornado.http1connection.HTTP1Connection._read_fixed_body",
+        "tornado.httpserver._CallableAdapter.__init__",
+        "tornado.httpserver._CallableAdapter.data_received",
+        "tornado.httpserver._CallableAdapter.finish",
+        "tornado.simple_httpclient._HTTPConnection.__init__",
+        "tornado.simple_httpclient._HTTPConnection.data_received",
+        "tornado.simple_httpclient._HTTPConnection.finish",
+        "tornado.web._HandlerDelegate.__init__",
+        "tornado.web._HandlerDelegate.data_received",
+        "tornado.web._HandlerDelegate.finish"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-w235-7p84-xx57",
+      "package": "tornado",
+      "version": "6.0.4",
+      "verdict": "reachable",
+      "symbol_confidence": "high",
+      "symbols": [
+        "tornado.curl_httpclient.CurlAsyncHTTPClient._curl_setup_request",
+        "tornado.http1connection.HTTP1Connection.write_headers"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    },
+    {
+      "id": "GHSA-g7vv-2v7x-gj9p",
+      "package": "tqdm",
+      "version": "4.46.1",
+      "verdict": "not_imported",
+      "symbol_confidence": "high",
+      "symbols": [
+        "tqdm.cli.cast"
+      ],
+      "executed_in_tests": [],
+      "unsafe_suppression": false
+    }
+  ]
+}

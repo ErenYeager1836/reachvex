@@ -1,6 +1,7 @@
 # Real projects for the end-to-end benchmark. Each is pinned at a release and
 # installed with dependencies no newer than `exclude_newer`, so it carries the
-# vulnerable dependency versions it shipped with.
+# vulnerable dependency versions it shipped with. (twine 3.2.0 was dropped:
+# its pinned cffi does not build on Python 3.11, which the tracer needs.)
 
 [[project]]
 name = "cookiecutter"
@@ -18,16 +19,7 @@ ref = "1.1.2"
 python = "3.11"
 exclude_newer = "2020-06-15"
 extras = []
-test = ["-m", "unittest", "discover", "-s", "mkdocs/tests", "-t", "."]
-
-[[project]]
-name = "twine"
-repo = "https://github.com/pypa/twine"
-ref = "3.2.0"
-python = "3.11"
-exclude_newer = "2020-07-15"
-extras = ["pytest==6.2.5", "pretend==1.0.9", "jaraco.envs==2.1.0", "portend==2.6", "pytest-socket==0.3.5"]
-test = ["-m", "pytest", "-q", "-p", "no:cacheprovider", "-o", "addopts=", "tests"]
+test = ["-m", "unittest", "discover", "-s", "mkdocs/tests", "-t", ".", "-p", "*tests.py"]
 
 [[project]]
 name = "httpie"
@@ -35,7 +27,7 @@ repo = "https://github.com/httpie/httpie"
 ref = "2.2.0"
 python = "3.11"
 exclude_newer = "2020-07-15"
-extras = ["pytest==6.2.5", "pytest-httpbin==1.0.0", "responses==0.10.15"]
+extras = ["pytest==6.2.5", "pytest-httpbin==1.0.0", "responses==0.10.15", "mock==4.0.2", "setuptools<70"]
 test = ["-m", "pytest", "-q", "-p", "no:cacheprovider", "-o", "addopts=", "tests"]
 
 [[project]]
