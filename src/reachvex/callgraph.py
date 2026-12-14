@@ -194,6 +194,10 @@ class CallGraph:
         self._queue: deque[str] = deque()
         self._locals_cache: dict[str, dict[str, set[Value]]] = {}
         self.project_modules: set[str] = set()
+        # Virtual dispatch: a call x.m() with x of class C also reaches m in
+        # every subclass of C, including subclasses loaded later.
+        self._pending_virtual: dict[str, set[tuple[str, str, int]]] = defaultdict(set)
+        self._new_methods: list[tuple[str, str, str]] = []
 
     # ---- public API -------------------------------------------------------
 
@@ -203,7 +207,10 @@ class CallGraph:
             node = self._root_node(root)
             if node:
                 self._queue.append(node)
-        while self._queue:
+        while self._queue or self._new_methods:
+            self._settle_virtual()
+            if not self._queue:
+                continue
             node = self._queue.popleft()
             if node not in self._analysed:
                 self._analysed.add(node)
@@ -370,6 +377,7 @@ class CallGraph:
 
     def _add_method_name(self, name: str, qname: str) -> None:
         self._methods_by_name[name].add(qname)
+        self._new_methods.append((qname.rpartition(".")[0], name, qname))
         for caller, line in self._pending_weak.get(name, ()):
             self._add_edge(caller, Edge(qname, "weak", line))
 
@@ -490,6 +498,29 @@ class CallGraph:
             self.edges[src].append(edge)
         if src in self._analysed and edge.target not in self._analysed:
             self._queue.append(edge.target)
+
+    def _virtual_call(self, src: str, cls_q: str, method: str, line: int) -> None:
+        """Edges from ``x.method()`` (x of class ``cls_q``) to overrides in subclasses."""
+        key = (src, cls_q, line)
+        if key in self._pending_virtual[method]:
+            return
+        self._pending_virtual[method].add(key)
+        for target in sorted(self._methods_by_name.get(method, ())):
+            owner = target.rpartition(".")[0]
+            if owner != cls_q and owner in self.classes and cls_q in self.mro(owner):
+                self._add_edge(src, Edge(target, "virtual", line))
+
+    def _settle_virtual(self) -> None:
+        """Connect methods of newly indexed classes to pending virtual calls."""
+        while self._new_methods:
+            owner, name, qname = self._new_methods.pop()
+            pending = self._pending_virtual.get(name)
+            if not pending or owner not in self.classes:
+                continue
+            ancestors = set(self.mro(owner)[1:])
+            for src, cls_q, line in list(pending):
+                if cls_q in ancestors:
+                    self._add_edge(src, Edge(qname, "virtual", line))
 
     def _weak_call(self, src: str, method: str, line: int) -> None:
         self._pending_weak[method].add((src, line))
@@ -836,6 +867,10 @@ class _Walker:
             return
         for target in targets:
             self._edge_to(target, "call", line)
+        if isinstance(func, ast.Attribute):
+            for recv in self.ctx.eval(func.value):
+                if isinstance(recv, InstVal):
+                    self.g._virtual_call(self.src, recv.cls, func.attr, line)
 
     def _open_receiver(self, receiver: set[Value]) -> bool:
         for val in receiver:

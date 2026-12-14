@@ -301,3 +301,34 @@ def test_src_layout(tmp_path: Path) -> None:
         },
     )
     assert r.check("lib.vuln.bad").verdict is Verdict.REACHABLE
+
+
+def test_virtual_dispatch_reaches_subclass_override(tmp_path: Path) -> None:
+    lib = {
+        **LIB,
+        "lib/server.py": """
+        class Delegate:
+            def finish(self):
+                pass
+
+        class Connection:
+            def read(self, delegate: Delegate):
+                delegate.finish()
+    """,
+        "lib/web.py": """
+        from .server import Delegate
+        from .vuln import bad
+
+        class Handler(Delegate):
+            def finish(self):
+                bad(1)
+    """,
+    }
+    app = (
+        "from lib.server import Connection\nimport lib.web\n"
+        "def f(c: Connection):\n    c.read(None)\n"
+    )
+    r = analyse(tmp_path, {"main.py": app}, lib=lib)
+    result = r.check("lib.web.Handler.finish")
+    assert result.verdict is Verdict.REACHABLE
+    assert result.path[-1].kind == "virtual"
