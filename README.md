@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/ErenYeager1836/reachvex/actions/workflows/ci.yml/badge.svg)](https://github.com/ErenYeager1836/reachvex/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/reachvex)](https://pypi.org/project/reachvex/)
+[![Downloads](https://img.shields.io/pypi/dm/reachvex)](https://pypistats.org/packages/reachvex)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
 [![Runtime dependencies: 0](https://img.shields.io/badge/runtime%20deps-0-brightgreen.svg)](pyproject.toml)
@@ -10,6 +11,8 @@
 code?** reachvex answers that for every OSV advisory on your pinned
 dependencies, shows the call path as evidence, and writes the answer as
 OpenVEX, CycloneDX VEX or SARIF so your existing scanner can act on it.
+
+![Demo: a real run, recorded from docs/demo/demo.sh](docs/demo.gif)
 
 ```console
 $ reachvex scan .
