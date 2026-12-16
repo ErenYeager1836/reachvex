@@ -64,7 +64,9 @@ jobs:
       - name: Make a tiny project to scan
         run: |
           mkdir -p "$RUNNER_TEMP/proj"
-          printf 'import os\nprint(os.getcwd())\n' > "$RUNNER_TEMP/proj/app.py"
+          printf 'import six\nprint(six.__version__)\n' > "$RUNNER_TEMP/proj/app.py"
+          printf 'six==1.16.0\n' > "$RUNNER_TEMP/proj/requirements.txt"
+          python -m pip install --quiet six==1.16.0
       - name: Run the action; it must write SARIF and OpenVEX
         id: scan
         uses: ./
