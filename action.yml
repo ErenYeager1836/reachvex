@@ -9,7 +9,7 @@ inputs:
     description: Project directory to scan.
     default: "."
   python:
-    description: Interpreter whose site-packages hold the installed dependencies (default: the runner's python).
+    description: "Interpreter whose site-packages hold the installed dependencies (default: the runner's python)."
     default: ""
   fail-on:
     description: Fail when a finding is at least this reachable (reachable, possibly_reachable, any, never).
